@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Web Browser</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Simple Web Browser</h1>
+      <p>Enter a URL to load the page content below.</p>
+    </header>
+
+    <main>
+      <form class="url-form" action="/browse" method="POST">
+        <input
+          type="text"
+          name="url"
+          placeholder="https://example.com"
+          value="<%= url %>"
+          required
+        />
+        <button type="submit">Go</button>
+      </form>
+
+      <% if (error) { %>
+        <div class="message error"><%= error %></div>
+      <% } %>
+
+      <% if (url && !error) { %>
+        <section class="browser-frame">
+          <iframe src="/proxy?url=<%= encodedUrl %>"></iframe>
+        </section>
+      <% } else { %>
+        <section class="browser-placeholder">
+          <p>No page loaded yet. Enter a URL above and click Go.</p>
+        </section>
+      <% } %>
+    </main>
+  </div>
+</body>
+</html>
